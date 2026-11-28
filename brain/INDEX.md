@@ -103,6 +103,7 @@ One durable lesson per note. Grep `**/*.md` for a symptom, API or file name; bro
 
 ## incidents-crashes
 
+- [[dadg-stalbans-raid-attacker-spawn-outside-walk-area]] (incident): Raiding Cambridge NRE'd on first spawn because dadg_village_stalbans' attacker battle-set markers sat ~22 m outside walk_area; markers moved inside, live-verified fixed.
 - [[dadg-deployment-banner-effect-id]] (incident): Confirmed deployment tooltip NRE from six banners with an obsolete effect id; seven XML references need correction, fix pending.
 - [[dadg-companion-introduction-missing-capital]] (incident): Companion town_ES4 NRE bypass and setting dialogue overhaul implemented; tests pass, DLL deployment and real save round trip await game restart.
 - [[dadg-coventry-navmesh-crash-misdiagnosis]] (incident): The Coventry scene navmesh crash was chased by byte-diffing compressed data; root cause never established. UNFIXED, worked around by restoring the stable file.

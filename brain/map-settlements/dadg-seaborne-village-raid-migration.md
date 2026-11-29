@@ -5,7 +5,7 @@ type: reference
 topic: map-settlements
 tags: [war-sails, raid, villages, grimsby, southwark, thorne]
 sources: [doc/seaborne-village-raid-plan.md, doc/generic-seaborne-layouts.csv, doc/seaborne-village-inventory.csv, src/.tmp/seaborne-village-raid-plan-updated.md, src/.tmp/verify_grimsby_assignment.py, src/.tmp/prepare_port_fix_codex.py]
-updated: 2026-10-18
+updated: 2026-11-29
 ---
 
 # Seaborne raid scenes (as of 2026-09/10)
@@ -19,3 +19,7 @@ updated: 2026-10-18
 Plan (2026-09-29): assign villages to generic seaborne layouts and add the raid levels, naval navmesh, landing points and port coordinates per [[seaborne-raid-scene-requirements]]. Two CSVs (`doc/generic-seaborne-layouts.csv`, `doc/seaborne-village-inventory.csv`) list the layouts and per-village assignments.
 
 Checklist: [[seaborne-village-raid-scene-checklist]].
+
+## Consolidation (2026-11-29)
+
+The original `dadg_village_coastal_a` and `dadg_village_southwark` scenes were deleted and their `_navalraid` variants renamed to the original names (SceneObj, SceneEditData, `<scene name>`, and every `scene_name` in `settlements.xml`, in both DellarteDellaGuerraScenes and DellarteDellaGuerra2). All villages on those layouts, including the 55 without sea access, now load the raid-ready scene. Land raids always pass the `land_raid` level (`PlayerEncounter`), which keeps the ordinary `sp_battle_set`. Older `_navalraid` names in docs and notes are historical.

@@ -18,6 +18,7 @@ packages deep. Copy the `mcp:` block again whenever a bannerlord-agent bump chan
 |---|---|
 | `.apm/hooks/context/dadg-agent.md` | Always-on context: DADG coding guidelines, project overview and where the brains live. A SessionStart hook (`session-context.json`) prints it for Claude Code and Codex |
 | `.apm/skills/bannerlord-agent-settings/` | The DADG values the generic skills load by name: debug config, logs, anchors, cheats, installs |
+| `.apm/skills/dadg-coding-guidelines/` | C# coding rules (hexagonal, SOLID, no public statics or `internal`, tests) and code style, adopted from CustomSpawns |
 | `.apm/skills/dadg-project-context/` | Architecture, modules, feature domains, plus DADG case studies and workflows |
 | `.apm/skills/bannerlord-scotland-settlement-placement/` | Placing Scottish settlements on the DADG map from KMZ calibration |
 | `brain/` | The DADG knowledge brain (Obsidian wikilinks). Start at `brain/INDEX.md` |

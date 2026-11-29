@@ -27,7 +27,7 @@ Touch only what the task requires.
 
 - Do not improve adjacent code, comments, or formatting opportunistically.
 - Do not refactor unrelated code.
-- Match existing style, even where another style would be preferable.
+- Lines you write follow the coding rules below. Leave the style of the lines around them as it is.
 - Mention unrelated dead code instead of deleting it.
 - Remove only imports, variables, functions, or files that your own changes made unused.
 
@@ -42,6 +42,21 @@ Turn tasks into verifiable goals.
 - Refactor code: verify tests before and after where practical.
 
 For multi-step tasks, state a brief plan with verification points.
+
+## Coding Rules
+
+Load the `dadg-coding-guidelines` skill before writing, editing or reviewing C#. It applies to all
+new and edited code. In short:
+
+- Hexagonal: `DellarteDellaGuerra.Domain` never sees `TaleWorlds.*`. Ports carry plain data, and
+  adapters translate.
+- Interfaces name behaviour and are split by caller. Classes stay under about 200 lines and do
+  one job.
+- No new public static methods (Harmony, cheats, extensions and the entry point are exempt). No
+  `internal`.
+- Prefer a `GameModel`, an event or a behaviour over Harmony. Every rule gets an xUnit test.
+- Statement bodies always get braces. A method reads as a few blank-line-separated paragraphs.
+  Collaborator fields are named after their type (`_spawnDao`, not `_spawns`).
 
 ## Project-Specific Context
 

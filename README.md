@@ -30,7 +30,7 @@ The DADG Core repo depends on a release tag, so it installs exactly what is ship
 ```yaml
 dependencies:
   apm:
-    - JoeFwd/dadg-agent#v0.3.5
+    - JoeFwd/dadg-agent#v0.3.6
 ```
 
 `apm install` then pulls `JoeFwd/bannerlord-agent` at the tag pinned here. Core also mounts this

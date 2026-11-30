@@ -20,10 +20,25 @@ Scope: every `SceneObj/*/scene.xscene` referenced by DADG / Map / Scenes / Spawn
 
 **Caveat.** The audit did not expand `prefab="..."` instances, so seasonality that lives inside a prefab was missed. For example, the `tree_far_forest` prefab in `Scenes/Prefabs/cabbage.xml` already has `mesh_seasonal_material` on its 14 trees. The seasonal-tree counts below are therefore lower bounds.
 
-**Probe, 2026-11-28 (not tested in game).** `dadg_hills_01` got field_03's backdrop of 17 hill spots × 3 seasons as `dadg_rollin_hills_*` prefab instances:
+**Probe, 2026-11-28 (verified in the editor, not in game).** `dadg_hills_01` got field_03's backdrop of 17 hill spots × 3 seasons as `dadg_rollin_hills_*` prefab instances:
 - Positions remapped by the 900/700 terrain ratio.
 - z re-based on edge heights read from terrain.bin.
-- The edit is uncommitted, pending a Custom Battle season check.
+- The user checked the seasons in the Modding Tools editor on 2026-11-29, and they look right.
+- The in-game check is blocked: on 1.5.7, DADG + Custom Battle crashes natively ("Null object reference found with ID: sturgia").
+- Committed as Scenes `1077a7a`.
+
+**Rollout, 2026-11-29 (not yet checked in the editor).** The remaining no-season scenes were fixed as follows:
+- **Hills backdrop.** Same remap as hills_01, with positions scaled per axis. A spot is skipped when its clamped edge ground is ≤ 1 m, because that means sea or river.
+  - Dartmouth: 11 spots, 6 skipped at sea.
+  - Stokesay: 17 spots.
+  - Hideout_pirate_camp: 13 spots, 4 skipped.
+  - dadg_village_smithfield: 17 spots.
+- **Winter snow on the terrain.** dadg_tournament_a, dadg_joust_v3 (13 layers each) and dadg_tournament_c (2 layers) got winter `<textures>` overrides, copied from field_01/03:
+  - grass and detail layers use `snow_a`;
+  - soil, field and rocky layers use `snow_a_footprint`;
+  - forest uses `snow_b`;
+  - mud is left as it is.
+- These scenes have no backdrop to make seasonal, so terrain snow was the only gap.
 
 ## Winter checkerboard = `snow_b` on natural ground (fixed on Dartmouth 2026-11-30)
 

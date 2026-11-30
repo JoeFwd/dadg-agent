@@ -5,7 +5,7 @@ type: decision
 topic: feature-feudal-titles
 tags: [feudal, titles, kingdom-decision, settlement-claimant, private-wars]
 sources: [doc/feudal-private-wars-design.md, doc/feudal-title-transfer-design.md]
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 # Claimant vote outside private wars
@@ -18,6 +18,6 @@ History: from 2026-10-26 the vote was removed by a replacement behaviour and kin
 
 A vote winner is applied `ByKingDecision`: the title follows as a Grant inside the title's kingdom, otherwise as a conquest. Leaving or destroyed clans keep no title claim: `ByLeaveFaction`/`ByClanDestruction` map to `SeatTransferKind.Administrative`, and `AssignTitleUseCase` creates the conquest claim for every transfer except Administrative.
 
-Not verified in game (2026-11-28).
+A player clan under mercenary service gets no say: `IsPlayerParticipant` is false, so `UpdateKingdomDecisions` resolves the vote on the next hourly tick and the notification reads "This kingdom decision is not relevant anymore". It looks like a bug but is vanilla (seen live 2026-11-29, player had joined as mercenary). As a vassal the vote stays open 48h (user-confirmed 2026-11-29).
 
 Related: [[feudal-title-transfer-decision]], [[kingdom-decision-lifecycle]], [[private-war-real-siege-assault]]

@@ -58,6 +58,7 @@ One durable lesson per note. Grep `**/*.md` for a symptom, API or file name; bro
 
 ## feature-feudal-titles
 
+- [[affinities-module-overview]] (reference): Overview of Bannerlord.Affinities (2026-11-29), the bastard-feudalism progression module: ladder, favour, indentures, manors, offices, shire power, and how DADG feeds it.
 - [[feudal-blood-claims-decay]] (reference): Blood claims are rebuilt from scratch on every change; strength decays by generation from the holder and his father.
 - [[feudal-cadet-spinoff-decision]] (decision): Decision: intra-clan wars are fought by spinning the claimant into a runtime cadet clan that joins the parent kingdom, then reabsorbing it on defeat.
 - [[feudal-hero-holders-decision]] (decision): Decision: titles name a hero and the holder's clan is derived, never cached; all ranks are hero-held.
@@ -72,7 +73,7 @@ One durable lesson per note. Grep `**/*.md` for a symptom, API or file name; bro
 
 ## feature-other
 
-- [[character-creation-roster-requirements]] (reference): All active DADG role battle sets carry a Horse and HorseHarness because the character-creation age menu dereferences both.
+- [[character-creation-roster-requirements]] (reference): DADG character-creation rosters need Horse and HorseHarness, and must re-add the War Sails backgrounds the equipment XSLT strips.
 - [[dadg-caravan-camel-alias]] (incident): FIXED 2026-10-11 - DADG reuses the aserai/khuzait culture ids for Anglo Irish and Lowland Scots; camel aliased to the mule in dadg_pre_native_items.xslt after Dumfries' rebel clan caravans crashed
 - [[dadg-lord-defection-sources]] (incident): Why DADG clans change realm - day-1 vanilla random lord relations plus Honor -1 leaders, not DADG code; see doc/lord-defection-analysis.md
 
@@ -103,6 +104,7 @@ One durable lesson per note. Grep `**/*.md` for a symptom, API or file name; bro
 
 ## incidents-crashes
 
+- [[capture-lord-cheat-army-member-crash]] (incident): `campaign.capture_lord` on a lord whose party is in an army leaves a leaderless party there; vanilla Army.HourlyTick crashes natively up to several game days later.
 - [[dadg-execution-null-culture-executioner]] (incident): Executing any hero NRE'd because DADG cultures lacked `executioner=`; added to all 7 playable cultures in dadg_cultures.xml 2026-11-29, not yet live-verified.
 - [[dadg-stalbans-raid-attacker-spawn-outside-walk-area]] (incident): Raiding Cambridge NRE'd on first spawn because dadg_village_stalbans' attacker battle-set markers sat ~22 m outside walk_area; markers moved inside, live-verified fixed.
 - [[dadg-deployment-banner-effect-id]] (incident): Confirmed deployment tooltip NRE from six banners with an obsolete effect id; seven XML references need correction, fix pending.
@@ -192,4 +194,5 @@ One durable lesson per note. Grep `**/*.md` for a symptom, API or file name; bro
 - [[safe-evaluation-breakpoint-anchor]] (howto): In DADG use DellarteDellaGuerra.Domain/DisplayCompilingShaders/DisplayShaderNumber.cs:25 as the evaluation breakpoint anchor for any campaign or mission code
 - [[subagent-session-limit-resume]] (lesson): Background subagents that die on "session limit" can auto-resume after the reset and still complete; do not relaunch duplicates, and do not trust a 0-byte transcript or unchanged worktree as proof of death
 - [[user-azerty-keyboard]] (lesson): The user plays on an AZERTY keyboard; Bannerlord binds by physical key position, so QWERTY-named hotkeys land elsewhere (War Sails "Z" ToggleSail = the W key)
+- [[worktree-module-alias-playtest]] (howto): Run a DADG worktree in the real game beside the live module: private game root, PlaytestModuleId alias, junction in Modules, GABS slot 2, and the traps met doing it.
 - [[worktree-build-quirks]] (howto): DADG worktree builds fail on MAX_PATH and uninitialized submodules; verified subst + -m:1 + DADG_MODULES_ROOT recipe, plus the GameFolder deployment trap

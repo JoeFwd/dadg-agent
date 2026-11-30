@@ -25,6 +25,16 @@ Scope: every `SceneObj/*/scene.xscene` referenced by DADG / Map / Scenes / Spawn
 - z re-based on edge heights read from terrain.bin.
 - The edit is uncommitted, pending a Custom Battle season check.
 
+## Winter checkerboard = `snow_b` on natural ground (fixed on Dartmouth 2026-11-30)
+
+**Symptom.** In winter, Dartmouth_castle's ground showed a regular grid of white squares on dark ground in the editor.
+
+**Cause.** Its winter terrain layers used the `snow_b_d/_n/_h` texture set, and `1_base_layer` and `2_open_ground` also overrode the winter areamap with `""`. Most likely `snow_b` is the snowy paving texture made for towns, but this was not confirmed.
+
+**Fix.** Use the `snow_a_*` set and remove the empty winter areamap overrides. The user confirmed in the editor that this fixed it. Natural ground should use `snow_a` or `snow_a_footprint`, as hills_01 and field_03 do.
+
+**Other scenes may be affected.** These DADG scenes also use `snow_b` in winter and have not been checked: Corfe, Piel, Stokesay, York, Coventry, Skipton, Brough, Brougham, Caister, dadg_village_a, the coastal village, and dadg_field_01 (forest layer).
+
 ## Terrain
 
 - Every production scene has all 4 terrain season blocks on every layer.

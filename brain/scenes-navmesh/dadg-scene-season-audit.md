@@ -50,6 +50,12 @@ Scope: every `SceneObj/*/scene.xscene` referenced by DADG / Map / Scenes / Spawn
 
 **Other scenes may be affected.** These DADG scenes also use `snow_b` in winter and have not been checked: Corfe, Piel, Stokesay, York, Coventry, Skipton, Brough, Brougham, Caister, dadg_village_a, the coastal village, and dadg_field_01 (forest layer).
 
+## Update 2026-12-05: dadg_tournament_a trees
+
+`dadg_tournament_a` lost all its trees outside summer. Every terrain-layer flora list sat under `<summer>` only, and the other seasons were `<meshes/>`. The meshes were copied into fall, winter and spring following the field_03 convention ([[terrain-layer-flora-is-per-season]]). Its winter terrain layers already use `snow_a`, so the "no snow textures" remark below is out of date for this scene. Not yet checked in game.
+
+The same gap was found in every other tournament and joust scene. `dadg_tournament_b`, `_c` and `_d` got the same fix on 2026-12-05 (`tree_high__mix` is kept in winter and left untinted in fall). `dadg_joust_v2` and `dadg_joust_v3` got it the same day. Winter snow textures were added the same day, because b, d and v2 had none. A, c and v3 already had most of them, and c was only missing two layers. The mud layers stay snowless, as in field_03. The `7_forest_flora` winter layer in `dadg_tournament_a` and `dadg_joust_v3` moved from `snow_b` to `snow_a_footprint`. The "terrain is seasonal everywhere except tournaments" line below is out of date.
+
 ## Terrain
 
 - Every production scene has all 4 terrain season blocks on every layer.

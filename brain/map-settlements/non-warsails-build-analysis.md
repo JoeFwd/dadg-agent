@@ -52,10 +52,16 @@ was already NavalDLC-optional; all of the coupling was Map data.
        `settlement_patrol_template_coastal`
      - 10 `*_naval_caravan_template_*` caravan entries
      - 14 `available_ship_hulls` children
-   - `clans/dadg_no_naval_clans.xslt` changes the sea_raiders clan's `default_party_template` from
-     NavalDLC's `northern_pirates_template` to DADG's `sea_raiders_template`.
+   - The sea_raiders clan needs no strip (the old `clans/dadg_no_naval_clans.xslt` was removed
+     2026-12-08). `dadg_clans.xml` points it at the always-loaded `dadg_hanseatic_pirates_template`
+     (`dadg_party_templates.xml`; replaced DADG's XSLT override of vanilla `sea_raiders_template`), and the
+     naval-only `dadg_naval_party_templates.xml` adds `ship_hulls` to that same id with an empty
+     `<stacks />`. Same-id party templates merge by the XSD rules (`stacks` and `ship_hulls` are
+     AlwaysPreferMerge), so the hulls exist only with War Sails. Pointing an always-loaded file at a
+     NavalDLC-only id instead leaves a hollow presumed object whose null `ShipHulls` NREs in
+     `Clan.HasNavalNavigationCapability`.
 
-   Verified offline: I ran all three with lxml on the real files, and the counts above went to 0 with
+   Verified offline: I ran the strips with lxml on the real files, and the counts above went to 0 with
    nothing else touched. A script scan of the DellarteDellaGuerra and Map XML found no other
    references to NavalDLC-only ids outside the dropped files.
 

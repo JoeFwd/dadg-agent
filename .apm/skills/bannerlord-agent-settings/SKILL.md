@@ -32,6 +32,7 @@ These are the project settings that the generic `bannerlord-agent` skills refer 
   time uses slot 2 and passes `gameId: "bannerlord2"` on every GABS call. Other mods'
   test games (for example CustomSpawns builds) also default to 4825, so check the port is
   free before launching.
+  For a suffixed worktree set with its own slot (`bannerlord3`+ included), use `dadg-worktree-playtest`.
 - CLR exception breakpoints: `src/.rider-debugger-settings`, enforced by the
   rider-clr-exception-override Rider plugin. Edit the exception list there, not in Rider.
 - Safe per-frame evaluation anchor:

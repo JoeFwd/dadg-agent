@@ -80,7 +80,8 @@ One durable lesson per note. Grep `**/*.md` for a symptom, API or file name; bro
 ## feature-private-wars
 
 - [[cross-border-marches-decisions]] (decision): Provisional decisions for cross-kingdom private wars: defender is the de jure holder, won claim takes title and de jure lands, titles migrate realms, never auto-escalate to a crown war.
-- [[dadg-private-war-capture-garrison-eviction]] (incident): Private-war capture evicted the capturer's new garrison (NRE in IsGarrisonStarving) because the MapEvent.Update war scope leaked into FinishBattle; closed at FinishBattle.
+- [[dadg-private-war-capture-garrison-eviction]] (incident): Private-war capture evicted the capturer's new garrison (NRE in IsGarrisonStarving) because the MapEvent.Update war scope leaked into the capture; the FinishBattle fix was inlined away outside a debugger, real fix closes at FinalizeEventAux (a7a2729).
+- [[dadg-orphaned-garrison-old-saves]] (incident): Old 0.1.x/0.2.0 saves can hold a garrison outside its settlement that crashes IsGarrisonStarving (#29); cause fixed, #29 closed as not planned, verified hardening branch fix/orphaned-garrison-29 (5c802680) kept unmerged.
 - [[dadg-private-war-hostility-cpu-profile]] (incident): A PerfView capture showed private-war hostility / war-side / suzerainty / title-scan work using ~76% of main-thread CPU for the first ~50 s, collapsing to ~0.01% after a clan defection / kingdom-change event.
 - [[dadg-private-war-same-kingdom-battles]] (incident): Private-war battles between same-kingdom lords never resolved (verified 2026-10-11 at Donnington, Beauchamp army vs Neville besiegers); MapEvent.Update diplomatic finish needs a scoped patch
 - [[dadg-privatewars-gathering-army-fixes]] (incident): PrivateWars 2026-10-11 - three fixes for the AiBehaviorObject misread - _goalArmyLeaders recording, VetoSameKingdomSiegeRelief, and ReleaseBelligerentsFromForeignArmies
@@ -105,6 +106,9 @@ One durable lesson per note. Grep `**/*.md` for a symptom, API or file name; bro
 ## incidents-crashes
 
 - [[capture-lord-cheat-army-member-crash]] (incident): `campaign.capture_lord` on a lord whose party is in an army leaves a leaderless party there; vanilla Army.HourlyTick crashes natively up to several game days later.
+- [[dadg-prison-break-dungeon-scenes]] (incident): Prison break broken on 1.5.7: dadg_dungeon_a/b lacked stealth patrol areas and their prison-break spawns floated off-mesh; scenes patched 2026-12-01 (+ Warkworth prison "a"), live check pending.
+- [[dadg-child-equipment-rosters-missing]] (incident): Births crashed for French/Anglo-Irish/Burgundian babies (#30) and left ghost children ("110 babies"); child rosters added for vlandia/aserai/vakken/nord and English sets repointed off stripped items (Map 9e1b7607), verified 2026-12-06.
+- [[dadg-french-patrol-templates-missing]] (incident): French-owned town with a Guard House crashed SpawnPatrolParty on the daily tick (#28); vlandia got dadg_french_patrol_template_level_1/2/3 (Map 51dba5b7), verified 2026-12-06.
 - [[dadg-execution-null-culture-executioner]] (incident): Executing any hero NRE'd because DADG cultures lacked `executioner=`; added to all 7 playable cultures in dadg_cultures.xml 2026-11-29, not yet live-verified.
 - [[dadg-stalbans-raid-attacker-spawn-outside-walk-area]] (incident): Raiding Cambridge NRE'd on first spawn because dadg_village_stalbans' attacker battle-set markers sat ~22 m outside walk_area; markers moved inside, live-verified fixed.
 - [[dadg-deployment-banner-effect-id]] (incident): Confirmed deployment tooltip NRE from six banners with an obsolete effect id; seven XML references need correction, fix pending.
@@ -112,6 +116,7 @@ One durable lesson per note. Grep `**/*.md` for a symptom, API or file name; bro
 - [[dadg-coventry-navmesh-crash-misdiagnosis]] (incident): The Coventry scene navmesh crash was chased by byte-diffing compressed data; root cause never established. UNFIXED, worked around by restoring the stable file.
 - [[dadg-gabs-launch-setup]] (reference): DADG's GABS launch profile - Standalone profile with module list and GABP env, committed on feature/add-church (7e03cb0); War Sails saves need Standalone.WarSails
 - [[dadg-wattlefence-lod5-skinned-material-editor-crash]] (incident): dadg_village_d and dadg_abbey_a crashed the 1.5.7 editor on load because bent hedge wattlefences used plank_e_skinned on wattlefence.lod5; FIXED 2026-12-06 by swapping to plank_e (uncommitted in Scenes repo).
+- [[dadg-battering-ram-override-popups]] (incident): ~27 ram editor popups + can_module_override assert came from replacing vanilla ram meshes/skeleton; FIXED on DellarteDellaGuerra fix/editor-popups by renamed meshes + same-name prefabs, live siege verified 2026-12-07
 - [[dadg-generated-test-scene-terrain-node-crash]] (incident): A generated DADG battle test scene crashed at load from stale/partial xscene terrain node records. FIXED by rebuilding node records and all 16 weightmap levels.
 - [[dadg-missing-commonareamarker-scenes]] (incident): UNFIXED as of 2026-08-01 - DADG scenes missing CommonAreaMarker scripts - York, Lincoln, London, Newcastle, dadg_village_d/e, two hideouts, plus partial others
 - [[dadg-warsails-campaign-perf-2026-10-04]] (incident): Findings of the 2026-10-04 War Sails campaign performance probe - fast-forward cost reproduced, no War Sails-specific cause proven; sea navmesh numbers and a material discrepancy.
@@ -134,6 +139,7 @@ One durable lesson per note. Grep `**/*.md` for a symptom, API or file name; bro
 
 ## map-settlements
 
+- [[dadg-campaign-siege-layout-fix]] (incident): 2026-12-06 - campaign-map siege slots fixed offline on Map branch fix/campaign-siege-layout (attackers off the sea and onto terrain, defenders onto wall walkways); Map commit db57590, not verified in game.
 - [[dadg-disabled-english-hideout-camps]] (incident): Ten English camp models had commented settlement definitions; coastal pirate culture also blocks native land-hideout spawning.
 - [[dadg-main-map-geometry-and-protected-england-faces]] (reference): DADG Main_map geometry, water levels, and the rule that England's hand-authored navmesh faces [0,7599) must stay byte-identical.
 - [[dadg-map-capsule-naming-and-scotland-positions]] (reference): DADG naming for settlement capsules in the Main_map scene, and the verified invariant across 160 Scotland settlements

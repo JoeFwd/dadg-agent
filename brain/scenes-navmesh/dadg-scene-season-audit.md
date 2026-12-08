@@ -56,6 +56,21 @@ Scope: every `SceneObj/*/scene.xscene` referenced by DADG / Map / Scenes / Spawn
 
 The same gap was found in every other tournament and joust scene. `dadg_tournament_b`, `_c` and `_d` got the same fix on 2026-12-05 (`tree_high__mix` is kept in winter and left untinted in fall). `dadg_joust_v2` and `dadg_joust_v3` got it the same day. Winter snow textures were added the same day, because b, d and v2 had none. A, c and v3 already had most of them, and c was only missing two layers. The mud layers stay snowless, as in field_03. The `7_forest_flora` winter layer in `dadg_tournament_a` and `dadg_joust_v3` moved from `snow_b` to `snow_a_footprint`. The "terrain is seasonal everywhere except tournaments" line below is out of date.
 
+## Update 2026-12-05 (later): scene-side snow swap reverted
+
+The real cause is DADG's re-import of vanilla terrain textures without the `for_terrain` flag ([[reimported-vanilla-texture-loses-for-terrain-flag]]). The twelve-scene swap below and the Eilan_donan_castle winter tint edits were reverted, uncommitted, to keep each scene's original winter look. The fix belongs on the eight re-imported textures instead. The `snow_a_s` removals in the tournament and joust scenes, and the dadg_village_coastal_a season fix, stay committed.
+
+## Update 2026-12-05: snow_b removed from the audit's twelve scenes (REVERTED, see above)
+
+`snow_b_n` and `snow_b_h` lack the engine's `for_terrain` flag (editor warning), and `snow_a_s` crashed the editor on `dadg_joust_v3`. In the winter layers of Corfe, Piel, Stokesay, York, Coventry, Skipton, Brough, Brougham, Caister, dadg_village_a, dadg_village_coastal_a and dadg_field_01, all three were replaced or removed:
+- `snow_b` became `snow_a` on grass, bush and flower layers, and `snow_a_footprint` on forest floor, soil, mud, field, crop and pebble layers.
+- Every `snow_a_s` line and every empty winter `areamap` was dropped.
+- A layer whose winter ground texture is plain `snow` keeps it, with `snow_a` normals.
+
+The edit was scripted and touched only `<texture>` lines. Not checked in the editor yet.
+
+Still using `snow_b` or `snow_a_s` after this: Bristol, Framlingham, Lancaster, Lincoln, Newcastle, Norwich, Clun, dadg_field_02, dadg_field_caramel, and most other scenes with 2 to 4 references. Eilan_donan_castle is being fixed separately.
+
 ## Terrain
 
 - Every production scene has all 4 terrain season blocks on every layer.

@@ -37,6 +37,8 @@ subst W: /d                          # when finished
   The guard is `Exists($(GameFolder))`, which both wrong paths satisfy, so the copy silently succeeds into a dead directory and the game never sees the DLLs.
 - **To run worktree code,** override: `dotnet build W:\src\DellarteDellaGuerra.sln -c Debug -m:1 /p:GameFolder="<game dir>"`. There is one module bin per install, so two branches can never be live simultaneously; rebuilding `develop` from the main checkout restores it.
 - **Builds do not need the game install:** compile references come from unconditional `Bannerlord.ReferenceAssemblies.*` PackageReferences; the `$(GameFolder)\bin\...\*.dll` globs have no `Condition` and match nothing when wrong, with no error.
+- **Submodule init in a new Core worktree fails with `fatal: transport 'file' not allowed`** (2026-12-07, `.SiegeLayout` set). The shared repo config points the Cannons, ExpandedTemplate, PocColor and PrivateWars submodule URLs at the main checkout's local folders, and git refuses the file transport for submodule clones. Run `git -c protocol.file.allow=always submodule update --init --recursive` in the worktree; the two agent submodules clone from GitHub either way.
+- **`sed -i` in Git Bash rewrites CRLF files whole** (Map `SubModule.xml` showed 314 changed lines for a two-line id rename). Do the id renames with a byte-level replace instead.
 
 Related: [[subagent-session-limit-resume]], [[submodule-source-recovery-by-decompile-diff]]
 

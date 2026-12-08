@@ -178,6 +178,10 @@ collides with the user's game.
 `[GABS] Connected to GABS on port <port>` with the slot's port (unverified: a `Listening on port`
 message seems to mean the bridge does not consider itself GABS-managed); no music-load warning.
 
+**Scripted playtests** (hundreds of GABP calls, sieges): hold one GABP session through the relay in
+`bannerlord-gabs-start/scripts/` and never connect per call; a one-shot client crashed a live
+siege three times. Siege fixture recipe: references section 9.
+
 **Fallback without the debugger** (Rider down or wedged): start `Bannerlord.exe` directly with
 the profile's args, working directory and env vars (references). GABS and console cheats work;
 breakpoints and evaluation do not.

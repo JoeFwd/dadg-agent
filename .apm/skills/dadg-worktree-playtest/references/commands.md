@@ -13,6 +13,7 @@ Values in `<angle brackets>` are placeholders. Never copy a real token into a co
 6. Pre-flight and PID check
 7. Fallback launch without Rider
 8. Where the plumbing lives (facts and sources)
+9. Siege assault fixture (relay, evals, logs)
 
 ## 1. Mount the set
 
@@ -229,3 +230,36 @@ The env vars apply only to this PowerShell call and its children. Record the PID
 - Alternative layout (Affinities): worktree outside `$M` + junction + private game root +
   `PlaytestModuleId`; see dadg-agent brain `worktree-module-alias-playtest`. Prefer the
   in-`$M` layout above; it needs no `-p:GameFolder` override.
+
+## 9. Siege assault fixture (relay, evals, logs)
+
+Proven in the 2026-12-08 siege runs on slot 3 (`.Siege`). All GABP traffic goes through one persistent relay
+(`bannerlord-gabs-start/scripts/gabp_relay.py --game-id <id>`), never connect-per-call (brain
+`gabs-debugging/gabp-persistent-relay-for-playtests`).
+
+1. **Get to the siege:**
+   - `force_besiege player_faction <settlement>`
+   - `party/move_to_settlement {settlementNameOrId: <settlement>}`
+   - time speed 1 for a few seconds until `castle_outside`
+   - Besiege (option 2)
+   - `set_time_speed 0`
+   - `complete_siege_prep <settlement>`
+2. **Top up the party right before the battle.** A morale-0 party loses about 300 men when the map unpauses. Use
+   `add_troops <troop> | <n>`, POSTed as JSON to the relay with curl because the `|` is lost on the command line. Then
+   heal, and set morale.
+3. **Reset the walls and garrison** at an evaluation anchor (`bannerlord-agent-settings`) when the scene needs intact walls:
+   - walls: `SetWallSectionHitPointsRatioAtIndex(i, 1f)` for each wall section of the settlement;
+   - garrison: `Town.GarrisonParty.MemberRoster.AddToCounts(<troop>, 100)`.
+4. **Start the assault** from the same anchor:
+   - `MobileParty.MainParty.SetMoveModeHold()`
+   - `EncounterManager.StartSettlementEncounter(MainParty, <settlement>)`
+   - `GameMenu.SwitchToMenu("assault_town")`
+   
+   Remove the breakpoint, resume, and make no GABP call until `TopScreen: MissionScreen` shows in the rgl log.
+5. **Mission traps:**
+   - The mission spawns only part of a big party.
+   - A mission that starts paused needs `MBCommon.UnPauseGameEngine()`.
+   - After a loss, use `Mission.Current.EndMission()`, then the Party screen's `ExecuteDone` plus its inquiry.
+6. **Read the logs.** In the mod log, read the `[siege-ai]` lines and the per-ladder diagnostic reports (`climbs on defOn near
+   stuck milling`). The criteria are in brain `feature-other/dadg-siege-ladder-acceptance-criteria`.
+

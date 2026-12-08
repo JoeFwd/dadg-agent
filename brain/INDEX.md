@@ -76,6 +76,8 @@ One durable lesson per note. Grep `**/*.md` for a symptom, API or file name; bro
 - [[character-creation-roster-requirements]] (reference): DADG character-creation rosters need Horse and HorseHarness, and must re-add the War Sails backgrounds the equipment XSLT strips.
 - [[dadg-caravan-camel-alias]] (incident): FIXED 2026-10-11 - DADG reuses the aserai/khuzait culture ids for Anglo Irish and Lowland Scots; camel aliased to the mule in dadg_pre_native_items.xslt after Dumfries' rebel clan caravans crashed
 - [[dadg-lord-defection-sources]] (incident): Why DADG clans change realm - day-1 vanilla random lord relations plus Honor -1 leaders, not DADG code; see doc/lord-defection-analysis.md
+- [[dadg-siege-ai-overhaul]] (decision): DADG siege assault AI (.Siege worktree, uncommitted 2026-12-08) - ladder storm with own-ladder steering and a 6-per-ladder feed queue, inner gate broken by reachability, unmanned open gate lane; per-run climb numbers and the dead ends not to retry
+- [[dadg-siege-ladder-acceptance-criteria]] (decision): The maintainer's siege ladder criteria (no stuck, no milling at the feet, no defenders coming down, non-stop climbing, not blocked at merlons) and how a playtest measures each
 
 ## feature-private-wars
 
@@ -162,6 +164,7 @@ One durable lesson per note. Grep `**/*.md` for a symptom, API or file name; bro
 - [[dadg-roman-bridge-terrain14-banks]] (incident): UNFIXED - five Roman town bridge decks (Great Ouse, London, Severn, Wye, Oxford) sit between terrain-14 RuralArea banks that land parties cannot use; plus one London Gothic pier with no confirmed span.
 - [[dadg-scene-season-audit]] (reference): 2026-11-28 season audit of production scenes - 8 with no seasonal entities, 17 partial (mostly no winter), southwark_navalraid all-249 bug; terrain seasonal everywhere but tournaments
 - [[dadg-siege-scene-reference-castles]] (reference): Reference siege scenes and navmesh scale in DADG: Clun and Dartmouth as oracles, native scenes are 5-30x larger.
+- [[dadg-siege-scene-ai-facts]] (reference): Brough gate ids 1000/511 and inner-ward wait frames, ladder and wall-middle positions; Eilan bailey only through inner gate 511; Framlingham ladders and fixture; 2026-12 scene fixes on fix/siege-scenes
 - [[dadg-ws-custom-ships-conversion]] (reference): The DADG English boat, kogge and carrack: scale, yaw, offsets, mass, rudder pivots and drivers, and the staged SDF. Tools/WarSailsShips was removed; recover it from Map git 776ac28
 - [[dadg-ws-kogge-carrack-deck-navigability]] (incident): 2026-10-23 - kogge and carrack upper decks made AI-walkable (stair collision + conforming navmeshes, carrack 353 / kogge 228 faces); not live-tested; steep kogge stairs, carrack rail clip, 2 boarding ids; swivel gun in progress
 - [[dadg-ws-ship-navmesh-and-climber-fixes]] (incident): FIXED 2026-10-01 - DADG ship climbers re-yawed to the vanilla frame and ship navmeshes rebuilt coarse (kogge 94 / carrack 24 / boat 13 faces); carrack has no stairs to its upper decks so they are excluded; open-sea campaign navmesh stripped on purpose

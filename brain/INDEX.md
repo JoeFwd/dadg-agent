@@ -75,6 +75,7 @@ One durable lesson per note. Grep `**/*.md` for a symptom, API or file name; bro
 
 - [[character-creation-roster-requirements]] (reference): DADG character-creation rosters need Horse and HorseHarness, and must re-add the War Sails backgrounds the equipment XSLT strips.
 - [[dadg-caravan-camel-alias]] (incident): FIXED 2026-10-11 - DADG reuses the aserai/khuzait culture ids for Anglo Irish and Lowland Scots; camel aliased to the mule in dadg_pre_native_items.xslt after Dumfries' rebel clan caravans crashed
+- [[dadg-pre-stealth-prison-break]] (decision): DADG runs a port of the 1.2.12 prison break (stand guards, prisoner waits in the cell, no patrol logic) by wrapping Campaign.CampaignMissionManager; 5 of 8 sp_guard per dungeon and develop's prisoner spawn sit outside the dungeon; guards with no stealth_agent points stack on one fallback point; dungeon_a got 8 yard npc_common_limited spawn points 2026-12-12 (untested)
 - [[dadg-lord-defection-sources]] (incident): Why DADG clans change realm - day-1 vanilla random lord relations plus Honor -1 leaders, not DADG code; see doc/lord-defection-analysis.md
 - [[dadg-siege-ai-overhaul]] (decision): DADG siege assault AI (.Siege worktree, uncommitted 2026-12-08) - ladder storm with own-ladder steering and a 6-per-ladder feed queue, inner gate broken by reachability, unmanned open gate lane; per-run climb numbers and the dead ends not to retry
 - [[dadg-siege-ladder-acceptance-criteria]] (decision): The maintainer's siege ladder criteria (no stuck, no milling at the feet, no defenders coming down, non-stop climbing, not blocked at merlons) and how a playtest measures each
@@ -106,7 +107,9 @@ One durable lesson per note. Grep `**/*.md` for a symptom, API or file name; bro
 - [[pw-sides-dejure-crosses-kingdoms]] (incident): Private-war side resolution walked the de jure title chain, and kingdom_england's king is clan_lancaster, so the whole York kingdom resolved onto Lancaster's side; adapter now cuts at kingdom borders (uncommitted 2026-10-11)
 
 ## incidents-crashes
+- [[dadg-map-return-shader-pool-crash-2026-12]] — native AV +0x6726b on a pool worker after a siege returns to the map while compiling missing map shaders; likely vanilla race, seen once
 
+- [[dadg-wreckage-banner-race-crash-2026-12]] (incident): Save load NRE in BannerPersistentTextureCache.OnCreateTexture from the vanilla wreckage-flag thread race (21 wreckages); SerializeThumbnailTextureCreationPatch added 2026-12-15, uncommitted, not live-verified.
 - [[capture-lord-cheat-army-member-crash]] (incident): `campaign.capture_lord` on a lord whose party is in an army leaves a leaderless party there; vanilla Army.HourlyTick crashes natively up to several game days later.
 - [[dadg-prison-break-dungeon-scenes]] (incident): Prison break broken on 1.5.7: dadg_dungeon_a/b lacked stealth patrol areas and their prison-break spawns floated off-mesh; scenes patched 2026-12-01 (+ Warkworth prison "a"), live check pending.
 - [[dadg-child-equipment-rosters-missing]] (incident): Births crashed for French/Anglo-Irish/Burgundian babies (#30) and left ghost children ("110 babies"); child rosters added for vlandia/aserai/vakken/nord and English sets repointed off stripped items (Map 9e1b7607), verified 2026-12-06.
@@ -115,6 +118,8 @@ One durable lesson per note. Grep `**/*.md` for a symptom, API or file name; bro
 - [[dadg-stalbans-raid-attacker-spawn-outside-walk-area]] (incident): Raiding Cambridge NRE'd on first spawn because dadg_village_stalbans' attacker battle-set markers sat ~22 m outside walk_area; markers moved inside, live-verified fixed.
 - [[dadg-deployment-banner-effect-id]] (incident): Confirmed deployment tooltip NRE from six banners with an obsolete effect id; seven XML references need correction, fix pending.
 - [[dadg-companion-introduction-missing-capital]] (incident): Companion town_ES4 NRE bypass and setting dialogue overhaul implemented; tests pass, DLL deployment and real save round trip await game restart.
+- [[dadg-breach-navmesh-crash-2026-12]] (incident): Siege CTD at Native+0x503e90 after a wall is breached on main-repo Eilan/Corfe/Dartmouth/London (28 settlements, incl. Swansea): the breach Merge/Separate leaves a null navmesh edge. .Siege Eilan/Piel fixed by properGround ids -1 (Eilan verified in game); main repo needs the .Siege scene versions.
+- [[dadg-reinforcement-freeze-2026-12]] (incident): Player freezes at reinforcement waves in 1000+ battles NOT reproduced on a 32 GB PC (2 x 25-min field battles, corpses/ragdolls Unlimited and 25/3); ~10 GB process, 7 fps at double waves; likely resource-bound; workaround battle size 600-800 on <=16 GB.
 - [[dadg-coventry-navmesh-crash-misdiagnosis]] (incident): The Coventry scene navmesh crash was chased by byte-diffing compressed data; root cause never established. UNFIXED, worked around by restoring the stable file.
 - [[dadg-gabs-launch-setup]] (reference): DADG's GABS launch profile - Standalone profile with module list and GABP env, committed on feature/add-church (7e03cb0); War Sails saves need Standalone.WarSails
 - [[dadg-wattlefence-lod5-skinned-material-editor-crash]] (incident): dadg_village_d and dadg_abbey_a crashed the 1.5.7 editor on load because bent hedge wattlefences used plank_e_skinned on wattlefence.lod5; FIXED 2026-12-06 by swapping to plank_e (uncommitted in Scenes repo).
@@ -123,9 +128,10 @@ One durable lesson per note. Grep `**/*.md` for a symptom, API or file name; bro
 - [[dadg-missing-commonareamarker-scenes]] (incident): UNFIXED as of 2026-08-01 - DADG scenes missing CommonAreaMarker scripts - York, Lincoln, London, Newcastle, dadg_village_d/e, two hideouts, plus partial others
 - [[dadg-warsails-campaign-perf-2026-10-04]] (incident): Findings of the 2026-10-04 War Sails campaign performance probe - fast-forward cost reproduced, no War Sails-specific cause proven; sea navmesh numbers and a material discrepancy.
 - [[disguise-naked-empty-defaultequipment]] (incident): The disguised-hero equipment roster resolves with one set but DefaultEquipment is empty, so the player spawns naked; cause unknown.
-- [[dadg-ws-hook-item-stripped]] (incident): FIXED 2026-10-25 - DADG's dadg_pre_native_items.xslt stripped NavalDLC's "hook" item, causing the War Sails sea-battle FMOD hang; hook (plus burning_arrows/bolts and ship grapeshot) whitelisted
+- [[dadg-ws-hook-item-stripped]] (incident): FIXED 2026-10-25 + 2026-12-13 - dadg_pre_native_items.xslt stripped NavalDLC items looked up by id: "hook" (FMOD sea-battle hang) and the ship ballista/mangonel ammo (sea battle crash on load in ShipBallista.OnInit); all whitelisted
 - [[warsails-ship-crash-chain-2026-09-30]] (incident): Sequence of War Sails crashes 2026-09-30 to 2026-10-25 and what fixed each.
 - [[dadg-hideout-troops-naked-stealth-pool]] (incident): Troops spawn naked in hideouts. ExpandedTemplate maps Stealth mode to a stealth-only pool, DADG has no stealth rosters, and nothing fell back to battle gear. FIXED (ExpandedTemplate f6ac56a)
+- [[dadg-deployment-point-civilian-crash-2026-12]] (incident): Arundel visit (Carisbrooke_castle) NRE in DeploymentPoint.SetBreachSideDeploymentPoint: 2 deployment points (+1 in Caister) tagged civilian instead of siege; fixed in DellarteDellaGuerraScenes 2026-12-12.
 
 ## items-crafting
 
@@ -154,6 +160,9 @@ One durable lesson per note. Grep `**/*.md` for a symptom, API or file name; bro
 
 ## scenes-navmesh
 
+- [[dadg-dungeon-b-doorway-floor-gap]] (incident): dadg_dungeon_b cell-room doorway has no floor under its 0.37 m threshold and no terrain below; a hit guard or the player fell out there; invisible editor_cube slab added 2026-12-12, not playtested
+- [[dadg-framlingham-r313-door-barrier-2026-12]] (incident): Framlingham: hand barrier _16 shut the door from the R313 wall walk into the west gate tower for runs 103-107; a collision slot at that door's outer corner drops 20-37 attackers a battle; a navmesh patch alone made it worse
+- [[dadg-prison-break-dungeon-cover]] (incident): dadg_dungeon_a/b prison_break routes, guard sight lines and the crate/barrel cover added 2026-12-08 (untested); dungeon_b stair corridor has 4 guard points decor can't fix
 - [[dadg-bridge-relocation-no-gos]] (decision): Why relocating the Wye/Oxford Roman piers and adding a Great Ouse approach were all judged no-go (grades 50+ deg, navmesh floating above terrain, nested town assembly).
 - [[dadg-editor-material-warning-audit]] (incident): Read-only audit of 115 editor material warnings; 108 Scottish submeshes reference two Scenes materials from Map, with separate empty primary bindings and ship secondary references.
 - [[dadg-joust-v3-editor-fixes]] (incident): dadg_joust_v3 editor problems 2026-08-17/18 - orphan group GUID crash (4 barrier entities from the v2 donor) and terrain_ed.bin repaired by folding compiled heights back in

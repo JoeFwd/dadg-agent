@@ -43,6 +43,15 @@ Turn tasks into verifiable goals.
 
 For multi-step tasks, state a brief plan with verification points.
 
+## Commit Messages
+
+Keep commit messages short and to the point. A commit message is not a novel.
+
+- The subject line says what changed, in the `type(scope): summary` form.
+- Add a body only for useful information the diff does not show: why, a non-obvious
+  side effect, or a follow-up. A few lines at most.
+- No investigation stories, playtest logs or file-by-file change lists.
+
 ## Coding Rules
 
 Load the `dadg-coding-guidelines` skill before writing, editing or reviewing C#. It applies to all

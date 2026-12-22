@@ -160,6 +160,7 @@ One durable lesson per note. Grep `**/*.md` for a symptom, API or file name; bro
 
 ## scenes-navmesh
 
+- [[dadg-lancaster-archer-shuffle-2026-12]] (incident): Lancaster archers shuffled because ada8ee8 shrank the attacker zone past the archer marker; the 14 zones were restored with 20 m ladder/gate clearance (zone policy); archer markers stay where they are (a depth rule was tried and reverted)
 - [[dadg-dungeon-b-doorway-floor-gap]] (incident): dadg_dungeon_b cell-room doorway has no floor under its 0.37 m threshold and no terrain below; a hit guard or the player fell out there; invisible editor_cube slab added 2026-12-12, not playtested
 - [[dadg-framlingham-r313-door-barrier-2026-12]] (incident): Framlingham: hand barrier _16 shut the door from the R313 wall walk into the west gate tower for runs 103-107; a collision slot at that door's outer corner drops 20-37 attackers a battle; a navmesh patch alone made it worse
 - [[dadg-prison-break-dungeon-cover]] (incident): dadg_dungeon_a/b prison_break routes, guard sight lines and the crate/barrel cover added 2026-12-08 (untested); dungeon_b stair corridor has 4 guard points decor can't fix

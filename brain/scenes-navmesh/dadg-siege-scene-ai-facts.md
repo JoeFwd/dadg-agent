@@ -5,7 +5,7 @@ type: reference
 topic: scenes-navmesh
 tags: [siege, scenes, navmesh, ladder, gate, brough, eilan, framlingham]
 sources: [offline navmesh region BFS (bannerlord-navmesh-studio blnav), DADG siege playtests runs 8-14 2026-12-07/08]
-updated: 2026-12-08
+updated: 2026-12-21
 ---
 
 # DADG siege scene facts for the AI
@@ -40,5 +40,7 @@ The scenes live in `DellarteDellaGuerraScenes.Siege/SceneObj/` (branch `fix/sieg
 - **Fixture:** the campaign settlement often has damaged walls (0.264,0) and a small garrison (62). Reset with an eval before an intact-wall test (see the dadg-worktree-playtest siege fixture).
 
 **Other 2026-12 scene work on fix/siege-scenes** (uncommitted, 20 scenes): breach joins, WS-08 positions, SPN-08 deployment areas (the deployment area is a convex hull: [[siege-scene-hard-requirements]]), and two Lancaster attacker_boundry corners moved. The audit tool is `Scripts.SiegeAudit` (`siege_scene_audit/`); its SPN-08 uses the engine's hull.
+
+**Attacker deployment zones (policy since 2026-12-21).** ada8ee8's SPN-08 fix pulled 14 zones back to about 41 m from every ladder. That was too much: it lost up to 85% of the ground and left archer markers outside, which made the archers shuffle. The zones now cover the old ground and stay at least 20 m from every ladder and gate. Initial spawns stay inside. Archer markers have no depth rule: vanilla keeps most of them outside the zone, as forward battle positions. Gates 20-29 m away show as minor SPN-08 findings in the audit, which is expected. Details: [[dadg-lancaster-archer-shuffle-2026-12]].
 
 Related: [[dadg-siege-ai-overhaul]], [[framlingham-navmesh-hole]], [[dadg-siege-scene-reference-castles]]

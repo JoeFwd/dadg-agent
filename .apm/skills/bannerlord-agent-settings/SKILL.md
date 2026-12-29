@@ -15,7 +15,8 @@ These are the project settings that the generic `bannerlord-agent` skills refer 
 
 - `project_path`: `D:/SteamLibrary/steamapps/common/Mount & Blade II Bannerlord/Modules/DellarteDellaGuerra.Core/src`.
   Pass it on every JetBrains MCP call. The `&` is literal; never HTML-escape it.
-- Run configuration: ask the user (see `bannerlord-gabs-start`). The GABS-enabled profiles in
+- Run configuration: default `DellarteDellaGuerra.Integration: Standalone.NoWarSails` (the
+  user's choice; a name they give in the request wins). The GABS-enabled profiles in
   `DellarteDellaGuerra.Integration/Properties/launchSettings.json` are `Standalone`,
   `Standalone.NoWarSails`, `Standalone.WarSails` (adds `NavalDLC`) and
   `Standalone.WarSails.Audit` (adds `CampaignAudit`). They all set `GABP_SERVER_PORT`,

@@ -50,6 +50,9 @@ These are the project settings that the generic `bannerlord-agent` skills refer 
 
 - NLog file: `../log/dadg.log`, relative to `src/`.
 - Mod log: `%USERPROFILE%\Documents\Mount and Blade II Bannerlord\Configs\ModLogs\default<YYYYMMDD>.log`.
+  In the Linux sandbox: `/bannerlord-documents/Configs/ModLogs/default<YYYYMMDD>.log`.
+- Crash reports and native game logs: `C:\ProgramData\Mount and Blade II Bannerlord`.
+  In the Linux sandbox: `/bannerlord-programdata`.
 
 ## New game
 

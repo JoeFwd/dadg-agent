@@ -30,4 +30,25 @@ Coop's AGENTS.md has an anti-agent clause restricting analysis outside its repo;
 - Also found: cannon crew AI/reload in `ArtilleryRangedSiegeWeapon.OnTick` is not authority-gated; fire effects need a public `PlayShotEffects()`; ammo and `IsSpent` do not hand off; `BattleSpawnGate.SuppressCapture` is the skip predicate wired for puppet equipment.
 - Planned order (docs analysis): priority attribute, authority hook plus effects seam, equipment skip, adapter module, then a live check of client-side behaviours (`PocColorCampaignBehavior`, `JoustTournamentCampaignBehavior`, `DadgTournamentModel`). Tournament options considered (superseded by the 2026-10-11 drop): disable joust and return plain `FightTournamentGame` with a prize postfix, or write a multiplayer joust mission.
 
+## 2026-12-23 re-check (`doc/coop-compatibility-analysis-v0.1.9.md`, untracked)
+- Against Coop v0.1.9 (`67048ac`) and DADG develop. None of the October findings is fixed, because the seam commits never reached develop.
+- Coop's addon API (`Coop.Api`, `<Name>.CoopAddon.dll`, not listed in SubModule.xml) merged into Coop `development` on 2026-12-19 (PR #5140). It is **not in v0.1.9**.
+  - It is campaign-only.
+  - Addon Harmony patches apply only once a co-op session starts. The plan is now an addon that patches DADG's own code, replacing the adapter submodule.
+  - Battle gates (`SiegeMissionAuthorityGate`, `BattleSpawnGate`) are still `GameInterface.dll` internals.
+- New problems:
+  - The 11 siege AI MissionLogics run on every peer.
+  - PrivateWars' `DadgSallyOutCampaignBehavior` removes the vanilla behaviour Coop gates and dereferences `Hero.MainHero`.
+  - The private-war besiege menu starts a siege only on the client.
+  - Clients tick third-party campaign behaviours, because they keep their own clock.
+- Rescued 2026-12-23: the seam commits are now branch `feature/coop-compat` in the real Cannons (`4c5cde6`) and ExpandedTemplate (`f1f2195`) clones, local only and not pushed. The agent worktree `Modules/DellarteDellaGuerra.Core.CoopCompat` (branch `agent/coop-compat` = `945469e`) has them checked out.
+
+- Full per-item inventory, about 320 rows, is in `doc/coop-inventory/` (README has the work packages WP0-WP5).
+  - Goal "co-op clean": every feature works or is switched off in a session.
+  - Key extra findings:
+    - DADG settings are never compared between peers.
+    - There are no `Win64_Shipping_Server` binaries.
+    - The ExpandedTemplate puppet re-roll also corrupts armour in damage, because Coop resolves blows on the attacker with the victim puppet's armour.
+    - Coop hooks the vanilla `PrisonBreakMissionController` type, not DADG's class of the same name.
+
 Related: [[coop-server-docker-logs]], [[coop-two-prefixes-on-one-method-ordering]], [[coop-replication-gotchas-for-content-mods]]

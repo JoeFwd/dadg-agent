@@ -117,6 +117,7 @@ One durable lesson per note. Grep `**/*.md` for a symptom, API or file name; bro
 - [[dadg-execution-null-culture-executioner]] (incident): Executing any hero NRE'd because DADG cultures lacked `executioner=`; added to all 7 playable cultures in dadg_cultures.xml 2026-11-29, not yet live-verified.
 - [[dadg-stalbans-raid-attacker-spawn-outside-walk-area]] (incident): Raiding Cambridge NRE'd on first spawn because dadg_village_stalbans' attacker battle-set markers sat ~22 m outside walk_area; markers moved inside, live-verified fixed.
 - [[dadg-deployment-banner-effect-id]] (incident): Confirmed deployment tooltip NRE from six banners with an obsolete effect id; seven XML references need correction, fix pending.
+- [[dadg-homage-oath-calradian-text]] (incident): English rulers used vanilla's Senate/archon oath; open (postfix fix 16703f36 dropped from develop by JoeFwd, to be redone differently); other catalogue C# literals still vanilla in English.
 - [[dadg-companion-introduction-missing-capital]] (incident): Companion town_ES4 NRE bypass and setting dialogue overhaul implemented; tests pass, DLL deployment and real save round trip await game restart.
 - [[dadg-breach-navmesh-crash-2026-12]] (incident): Siege CTD at Native+0x503e90 after a wall is breached on main-repo Eilan/Corfe/Dartmouth/London (28 settlements, incl. Swansea): the breach Merge/Separate leaves a null navmesh edge. .Siege Eilan/Piel fixed by properGround ids -1 (Eilan verified in game); main repo needs the .Siege scene versions.
 - [[dadg-reinforcement-freeze-2026-12]] (incident): Player freezes at reinforcement waves in 1000+ battles NOT reproduced on a 32 GB PC (2 x 25-min field battles, corpses/ragdolls Unlimited and 25/3); ~10 GB process, 7 fps at double waves; likely resource-bound; workaround battle size 600-800 on <=16 GB.
@@ -204,6 +205,7 @@ One durable lesson per note. Grep `**/*.md` for a symptom, API or file name; bro
 - [[scottish-banners-docs-overview]] (reference): Pointer note: Scottish banner design docs (1471 re-audit, icon tiles, tartan set superseded, high-priority SDD).
 - [[scottish-families-1471-reference]] (reference): Reference: the 35 Scottish clan holders and household members at the 1471 start, with historical dates and uncertainty markers.
 - [[scottish-prefab-library-rollout-and-compaction]] (incident): Chain of Scottish prefab work (library, siegeable shells, rollout, compaction, layout v3) with commits, hashes and review catches.
+- [[scotland-campaign-landscape-2026-12-22]] (incident): Scotland's campaign-map vegetation, terrain paint and vista colour map generated from CORINE 2018 read for 1471 on Map branch agent/scotland-landscape; uncommitted, tuning after two playtests
 
 ## workflow-branches
 

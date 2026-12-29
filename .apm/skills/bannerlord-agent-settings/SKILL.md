@@ -53,6 +53,9 @@ These are the project settings that the generic `bannerlord-agent` skills refer 
   In the Linux sandbox: `/bannerlord-documents/Configs/ModLogs/default<YYYYMMDD>.log`.
 - Crash reports and native game logs: `C:\ProgramData\Mount and Blade II Bannerlord`.
   In the Linux sandbox: `/bannerlord-programdata`.
+- Main-menu marker: DADG replaces the main-menu screen, so pass
+  `--menu-marker "DellarteDellaGuerra.Infrastructure.MainMenu.DadgInitialScreen::HandleActivate"`
+  to `bannerlord-gabs-start`'s `wait_main_menu.py`. The rgl log writes this line when the menu activates.
 
 ## New game
 
